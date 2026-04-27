@@ -208,16 +208,19 @@
             and what's coming this week. Phone optional — handy if you'd rather get a text.
           </p>
           <!--
-            Submissions are POSTed to Formspree (https://formspree.io). Replace the
-            endpoint below with the form ID from your own Formspree dashboard so
-            real submissions land in the O&H inbox.
+            Submissions POST to FormSubmit's AJAX endpoint and arrive in
+            rsamspider@yahoo.com. The first submission ever sent will trigger
+            a one-time confirmation email from FormSubmit that must be clicked
+            to activate the form.
           -->
           <form
             class="cta-form"
             id="contact-form"
-            action="https://formspree.io/f/YOUR_FORMSPREE_ID"
+            action="https://formsubmit.co/ajax/rsamspider@yahoo.com"
             method="POST"
           >
+            <input type="hidden" name="_subject" value="O&H Produce — new fresh-sheet signup" />
+            <input type="hidden" name="_template" value="table" />
             <input type="text" name="business" placeholder="restaurant or store name" aria-label="Restaurant or store name" />
             <input type="email" name="email" placeholder="email" aria-label="Email address" required />
             <input type="tel" name="phone" placeholder="phone (optional)" aria-label="Phone number (optional)" />

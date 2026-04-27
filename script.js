@@ -213,13 +213,13 @@
           body: new FormData(form),
           headers: { Accept: 'application/json' },
         });
-        if (res.ok) {
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success !== 'false') {
           form.reset();
           status.textContent = "Got it — we'll be in touch by Monday.";
           status.dataset.state = 'ok';
         } else {
-          const data = await res.json().catch(() => ({}));
-          status.textContent = data.errors?.[0]?.message || 'Something went wrong. Try again or email sales@ohproduce.co.';
+          status.textContent = data.message || 'Something went wrong. Try again or email sales@ohproduce.co.';
           status.dataset.state = 'error';
         }
       } catch {
