@@ -48,9 +48,9 @@
         <span class="nav-wordmark">O<span class="amp">&amp;</span>H Produce</span>
       </a>
       <ul class="nav-links">
-        <li>Fresh Sheet</li>
-        <li>Story</li>
-        <li>Contact</li>
+        <li><a href="fresh-sheet.html">Fresh Sheet</a></li>
+        <li><a href="story.html">Story</a></li>
+        <li><a href="#contact" class="js-scroll-contact">Contact</a></li>
       </ul>
       <div class="nav-phone">(805) 555-0142</div>
     </nav>
@@ -197,21 +197,33 @@
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-wrap">
+  <!-- CTA / CONTACT -->
+  <section class="cta-wrap" id="contact">
     <div class="cta inner">
       <div class="cta-grid">
         <h2 class="cta-title">Get the<br /><span class="gold">fresh sheet.</span></h2>
         <div class="cta-form-wrap">
           <p class="cta-body">
-            Drop your number. We'll text you Monday morning's list with prices, peak items,
-            and what's coming this week.
+            Drop your email. We'll send you Monday morning's list with prices, peak items,
+            and what's coming this week. Phone optional — handy if you'd rather get a text.
           </p>
-          <form class="cta-form" onsubmit="event.preventDefault();">
-            <input type="text" placeholder="restaurant or store name" aria-label="Restaurant or store name" />
-            <input type="tel" placeholder="cell" aria-label="Cell phone" />
+          <!--
+            Submissions are POSTed to Formspree (https://formspree.io). Replace the
+            endpoint below with the form ID from your own Formspree dashboard so
+            real submissions land in the O&H inbox.
+          -->
+          <form
+            class="cta-form"
+            id="contact-form"
+            action="https://formspree.io/f/YOUR_FORMSPREE_ID"
+            method="POST"
+          >
+            <input type="text" name="business" placeholder="restaurant or store name" aria-label="Restaurant or store name" />
+            <input type="email" name="email" placeholder="email" aria-label="Email address" required />
+            <input type="tel" name="phone" placeholder="phone (optional)" aria-label="Phone number (optional)" />
             <button type="submit">SEND IT &rarr;</button>
           </form>
+          <div class="cta-form-status" id="contact-form-status" role="status" aria-live="polite"></div>
         </div>
       </div>
       <div class="cta-foot">

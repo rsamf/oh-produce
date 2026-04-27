@@ -164,3 +164,68 @@
     init();
   }
 })();
+
+// Contact link: smooth-scroll to footer.
+(() => {
+  const onReady = (fn) => {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fn);
+    } else {
+      fn();
+    }
+  };
+
+  onReady(() => {
+    document.querySelectorAll('.js-scroll-contact').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const target = document.getElementById('contact');
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  });
+})();
+
+// Contact form: POST to Formspree, surface status inline.
+(() => {
+  const onReady = (fn) => {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fn);
+    } else {
+      fn();
+    }
+  };
+
+  onReady(() => {
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('contact-form-status');
+    if (!form || !status) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = 'Sending…';
+      status.dataset.state = 'pending';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          form.reset();
+          status.textContent = "Got it — we'll be in touch by Monday.";
+          status.dataset.state = 'ok';
+        } else {
+          const data = await res.json().catch(() => ({}));
+          status.textContent = data.errors?.[0]?.message || 'Something went wrong. Try again or email sales@ohproduce.co.';
+          status.dataset.state = 'error';
+        }
+      } catch {
+        status.textContent = 'Network error. Try again or email sales@ohproduce.co.';
+        status.dataset.state = 'error';
+      }
+    });
+  });
+})();
